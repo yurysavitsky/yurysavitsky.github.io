@@ -1,0 +1,240 @@
+:root {
+  color-scheme: light dark;
+  --page: #f9f8f4;
+  --ink: #17192c;
+  --muted: #56586c;
+  --rule: #dcdbdf;
+  --accent: #3448d1;
+  --button: #3448d1;
+  --button-hover: #2636ae;
+  --art: #e9ecff;
+  --art-dot: #cbd1f3;
+  --art-ring: #ced4f9;
+  --art-border: #dee2f7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #141622;
+    --ink: #f3f2f8;
+    --muted: #b7b9cc;
+    --rule: #343749;
+    --accent: #a7b3ff;
+    --button: #4155d7;
+    --button-hover: #485cd8;
+    --art: #23284b;
+    --art-dot: #373f6b;
+    --art-ring: #393f6e;
+    --art-border: #353c62;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 5vw, 56px);
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-block: 27px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 2;
+  letter-spacing: -.025em;
+}
+
+.masthead-mark,
+.profile-link {
+  min-height: 30px;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+}
+
+.masthead-mark {
+  display: grid;
+  width: 30px;
+  flex: none;
+  place-items: center;
+  border-color: var(--art-border);
+  background: var(--art);
+  color: var(--accent);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.masthead a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.masthead .profile-link {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: auto;
+  padding-inline: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.masthead a:hover {
+  color: var(--accent);
+}
+
+.profile-link:hover {
+  border-color: var(--art-border);
+  background: var(--art);
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .94fr);
+  align-items: center;
+  gap: clamp(36px, 7vw, 90px);
+  padding-block: clamp(60px, 9vh, 105px);
+}
+
+.contact-copy > h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(82px, 9.8vw, 132px);
+  font-weight: 400;
+  line-height: .87;
+  letter-spacing: -.075em;
+}
+
+.contact-copy h1 span {
+  color: var(--accent);
+}
+
+.contact-copy > p {
+  margin: 30px 0 23px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.8vw, 19px);
+  line-height: 1.5;
+}
+
+.email {
+  display: inline-flex;
+  min-height: 52px;
+  max-width: 100%;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 16px;
+  border-radius: 11px;
+  background: var(--button);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.email span {
+  flex: none;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.email:hover {
+  background: var(--button-hover);
+}
+
+.email:focus-visible,
+.masthead a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.illustration {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1.05;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--art-border);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle, var(--art-dot) 1px, transparent 1.25px) center / 17px 17px,
+    var(--art);
+}
+
+.illustration::before {
+  position: absolute;
+  width: 69%;
+  aspect-ratio: 1;
+  border: 1px solid var(--art-ring);
+  border-radius: 50%;
+  background: var(--art);
+  content: "";
+}
+
+.illustration img {
+  position: relative;
+  display: block;
+  width: 81%;
+  height: auto;
+}
+
+@media (max-width: 740px) {
+  .masthead {
+    padding-block: 20px;
+  }
+
+  .contact {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 38px;
+    padding-block: 48px;
+  }
+
+  .contact-copy > h1 {
+    font-size: clamp(70px, 15vw, 110px);
+  }
+
+  .contact-copy > p {
+    margin-top: 23px;
+  }
+
+  .illustration {
+    width: min(100%, 480px);
+    aspect-ratio: 1.4;
+    border-radius: 20px;
+  }
+
+  .illustration::before {
+    width: 52%;
+  }
+
+  .illustration img {
+    width: 64%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email {
+    transition: none;
+  }
+}
