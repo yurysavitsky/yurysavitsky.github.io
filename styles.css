@@ -29,7 +29,9 @@
   }
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -121,6 +123,7 @@ body {
   font-weight: 400;
   line-height: .87;
   letter-spacing: -.075em;
+  text-wrap: balance;
 }
 
 .contact-copy h1 span {
@@ -132,6 +135,7 @@ body {
   color: var(--muted);
   font-size: clamp(16px, 1.8vw, 19px);
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .email {
